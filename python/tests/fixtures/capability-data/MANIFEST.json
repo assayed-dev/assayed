@@ -1,0 +1,103 @@
+{
+  "source": "https://data.assayed.dev/",
+  "note": "Unmodified copies of files served at the site, kept as offline test fixtures. They are the work of Everyday AI Ltd and are not under this package's licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribute Everyday AI Ltd; words quoted from a rail's or an operator's own documents remain theirs.",
+  "files": [
+    {
+      "path": "index.json",
+      "url": "https://data.assayed.dev/index.json",
+      "retrievedAt": "2026-12-22T14:15:46Z",
+      "sha256": "dcadc0d36ee8c5c2715fabccac557fdfe08ec666f4c339b47d10142a3b803d0e",
+      "etag": "\"8e7ba9b8064258a303ca9669ffc9d98e\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "posture.json",
+      "url": "https://data.assayed.dev/posture.json",
+      "retrievedAt": "2026-12-22T14:15:46Z",
+      "sha256": "b589e3044f6ba2a7179d0d3163a918013910bd388c572264edd780293039c77b",
+      "etag": "\"515ba9a4fac3714ba4430234f67e2dee\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "capabilities/index.json",
+      "url": "https://data.assayed.dev/capabilities/index.json",
+      "retrievedAt": "2026-12-22T14:15:46Z",
+      "sha256": "33de5a150668dcbabc15405792a7979240ad9126da9d5e245f37b65421f3ce85",
+      "etag": "\"3e4dd9bc30bd4cc5d597697acdeacea2\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "capabilities/R6.vc.json",
+      "url": "https://data.assayed.dev/capabilities/R6.vc.json",
+      "retrievedAt": "2026-12-22T14:15:46Z",
+      "sha256": "7b2361212f9a67e111a3bb11eb2c75d82f826908783834e9a67832a9a8070366",
+      "etag": "\"48d0135a5bd4401bb2cd9e2b3f3d34f8\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "capabilities/R11.vc.json",
+      "url": "https://data.assayed.dev/capabilities/R11.vc.json",
+      "retrievedAt": "2026-12-22T14:15:46Z",
+      "sha256": "d2f06ffffebe3ee4e8afad2fb19e87e27a3427900767f803c007ae4fb53eff21",
+      "etag": "\"d0556b8952f7b265e92486808f76338c\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "capabilities/R10.vc.json",
+      "url": "https://data.assayed.dev/capabilities/R10.vc.json",
+      "retrievedAt": "2026-12-22T14:15:47Z",
+      "sha256": "ae97133299c34031208f5530166addc1d9b6a23e9c4ee43eec4c84659d4b62e8",
+      "etag": "\"b8b008ef368777b769b858fec6a38882\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "capabilities/R1.vc.json",
+      "url": "https://data.assayed.dev/capabilities/R1.vc.json",
+      "retrievedAt": "2026-12-22T14:15:47Z",
+      "sha256": "38abd9080bb5b76d36220aab7a8b5133f5467f4e708b19e2118ed98043004717",
+      "etag": "\"3208ccc375696d66ba0c9bf061e54334\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "capabilities/R9.vc.json",
+      "url": "https://data.assayed.dev/capabilities/R9.vc.json",
+      "retrievedAt": "2026-12-22T14:15:47Z",
+      "sha256": "70940cee2c140153de849d31c79efebb3dfc4808a5149674c64aaeadeeb52ec9",
+      "etag": "\"2e2ff6efe6f6bc85136f38b84af49eb4\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "capabilities/R2.vc.json",
+      "url": "https://data.assayed.dev/capabilities/R2.vc.json",
+      "retrievedAt": "2026-12-22T14:15:47Z",
+      "sha256": "ce4592eeb9e0c55e1b7f86f62ea03e427c26f3cded2a6d0d93022a66398b0a12",
+      "etag": "\"69b091601453dd175d78428da37d51a8\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": ".well-known/did.json",
+      "url": "https://data.assayed.dev/.well-known/did.json",
+      "retrievedAt": "2026-12-22T14:15:47Z",
+      "sha256": "941c6bfcd3dff2921c3fa1cdc3b06d7c8da792215c43d6a187858df125fdec24",
+      "etag": "\"9ffd7bbf281ebe2c91ebddd32ecdadcd\"",
+      "contentType": "application/json"
+    },
+    {
+      "path": "schema/capability-1.0.context.jsonld",
+      "url": "https://data.assayed.dev/schema/capability-1.0.context.jsonld",
+      "retrievedAt": "2026-12-22T14:15:47Z",
+      "sha256": "3ca7b3db6735b3f26c106434d0822de69c9dd369ffadbf2896734d05b30b4cd8",
+      "etag": "\"c1c05541c34ded61c6e1070f022147d2\"",
+      "contentType": "application/ld+json"
+    }
+  ],
+  "notCopied": [
+    {
+      "url": "https://everydayai.link/schema/contract/1.0/capability",
+      "retrievedAt": "2026-12-22T14:15:47Z",
+      "sha256": "862392975b61618e8a2af63eabd14459b5a4fdb8314568354a557f2039d9cc48",
+      "etag": "\"aea1759662edb4073f6d2e7d4a5932e4\"",
+      "contentType": "application/json"
+    }
+  ]
+}

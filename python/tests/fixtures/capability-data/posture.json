@@ -1,0 +1,16 @@
+{
+  "config_id": "live",
+  "regulatory_posture": "OFFLINE_TESTNET_ONLY",
+  "gates": {
+    "G_AUTH": "closed",
+    "G_QF": "closed",
+    "G_S21": "open",
+    "G_CUSTODY": "closed"
+  },
+  "surfaces_live": ["tier2_capabilities", "tier1_methodology", "named_rail_results_table"],
+  "surfaces_inert": {
+    "scored_query": "gated (G_AUTH/G_QF closed)"
+  },
+  "adr": "ADR-009",
+  "note": "Public projection of the live PDP config. Gate flips are maintainer-only and carry an audit record."
+}

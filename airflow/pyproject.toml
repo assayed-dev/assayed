@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "airflow-provider-assayed"
+version = "0.1.0"
+# The purpose sentence, set by Everyday AI Ltd on 17 December 2026; keep it verbatim.
+description = "The Assayed provider brings into Airflow a structured reading of how each agent payment method works, and of what happens when a payment on it goes wrong."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Everyday AI Ltd", email = "mblake@everydayai.link" }]
+keywords = ["apache-airflow", "airflow-provider", "agent-payments", "capability-data"]
+dependencies = [
+    # Airflow 3.4.1 is the version this provider has been run on; the names it imports need 3.2.0 or later.
+    "apache-airflow>=3.4.1",
+    # The reader below 1.0 may change its interface in a minor release, so the provider takes 0.1 only.
+    "assayed>=0.1.0,<0.2.0",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: Apache Airflow",
+    "Framework :: Apache Airflow :: Provider",
+    "Programming Language :: Python :: 3",
+]
+
+[project.optional-dependencies]
+verify = ["assayed[verify]>=0.1.0,<0.2.0"]
+# For the example agent pipeline and its test only; the core install does not need it. The name of
+# Airflow's AI provider is under discussion upstream (dropping "common", on Airflow's dev list:
+# https://lists.apache.org/thread/tkn0r2cfv182x5qznbm6j3t3bon274t5 ); if it changes, this extra
+# changes with it in a minor release here.
+ai = ["apache-airflow-providers-common-ai>=1.3.0"]
+
+[project.entry-points.apache_airflow_provider]
+provider_info = "assayed_airflow:get_provider_info"
+
+[project.urls]
+Homepage = "https://everydayai.link/"
+Source = "https://github.com/assayed-dev/assayed"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assayed_airflow"]
+
+# The source archive carries the package (with its example pipelines), its licence files, the README and
+# the changelog; hatchling adds pyproject.toml, the nearest .gitignore and PKG-INFO itself. Not the tests.
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/LICENSE", "/NOTICE", "/CHANGELOG.md"]

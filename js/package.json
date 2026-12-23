@@ -1,0 +1,54 @@
+{
+  "name": "assayed",
+  "version": "0.1.0",
+  "description": "Wilson score intervals, and a read-only client for published, sourced capability data on payment methods for software agents. No required dependencies.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./capabilities": {
+      "types": "./capabilities.d.ts",
+      "default": "./capabilities.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "capabilities.js",
+    "capabilities.d.ts",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test.js test-capabilities.js test-contract.js test-types.js",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "keywords": [
+    "statistics",
+    "confidence-interval",
+    "wilson",
+    "measurement",
+    "agent-payments",
+    "capability-data",
+    "verifiable-credentials"
+  ],
+  "author": "Everyday AI Ltd <mblake@everydayai.link>",
+  "license": "Apache-2.0",
+  "homepage": "https://everydayai.link/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/assayed-dev/assayed.git",
+    "directory": "js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "typescript": "7.0.2"
+  }
+}

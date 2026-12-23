@@ -1,0 +1,15 @@
+{
+  "shape": "rail",
+  "rule": "The Tempo rail documents two orderings, pull and push.",
+  "expect": {
+    "valid": true,
+    "leaves": []
+  },
+  "instance": {
+    "railKey": "machine-payments-protocol-tempo",
+    "railId": "R10",
+    "environment": "test",
+    "network": "eip155:42431",
+    "flow": "push"
+  }
+}

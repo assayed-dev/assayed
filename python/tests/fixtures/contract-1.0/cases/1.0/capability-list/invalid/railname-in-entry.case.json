@@ -1,0 +1,79 @@
+{
+  "shape": "capability-list",
+  "rule": "railName leaves the list.",
+  "expect": {
+    "valid": false,
+    "leaves": [
+      [
+        "/rails/0",
+        "additionalProperties"
+      ]
+    ]
+  },
+  "instance": {
+    "schema": "https://everydayai.link/schema/contract/1.0/capability-list",
+    "issuer": "did:jwk:eyJrdHkiOiJFQyIsIngiOiIyVkd2eGFmSXhtOGpWYmJ3VXkwWXlMOVM4UHhqVF9HOWNpX3dHdVg3cmg4IiwieSI6IkFRX01aOEdHMnhyeE0yOHhtRjZJbkpRWjBNRktEbFpjVmtlSHNvYVM0ZTQiLCJjcnYiOiJQLTI1NiJ9",
+    "alg": "ES256",
+    "validFrom": "2026-07-17T00:00:00Z",
+    "note": "dev-key signed (ES256/P-256), non-production",
+    "rails": [
+      {
+        "railId": "R6",
+        "railKey": "ap2-mandate",
+        "displayName": "Google Cloud with AP2",
+        "vc": "capabilities/R6.vc.json",
+        "railName": "R6 GCP-AP2"
+      },
+      {
+        "railId": "R11",
+        "railKey": "machine-payments-protocol-lightning",
+        "displayName": "Machine Payments Protocol on Lightning",
+        "vc": "capabilities/R11.vc.json"
+      },
+      {
+        "railId": "R10",
+        "railKey": "machine-payments-protocol-tempo",
+        "displayName": "Machine Payments Protocol on Tempo",
+        "vc": "capabilities/R10.vc.json"
+      },
+      {
+        "railId": "R1",
+        "railKey": "x402-base",
+        "displayName": "x402 on Base",
+        "vc": "capabilities/R1.vc.json"
+      },
+      {
+        "railId": "R9",
+        "railKey": "x402-solana",
+        "displayName": "x402 on Solana",
+        "vc": "capabilities/R9.vc.json"
+      },
+      {
+        "railId": "R2",
+        "railKey": "x402-stellar",
+        "displayName": "x402 on Stellar",
+        "vc": "capabilities/R2.vc.json"
+      }
+    ],
+    "notice": {
+      "documentationStatement": "This is a documentation profile, not a recommendation: every cell states what a specification or an operator's own documentation says, no number in this document was produced by executing a payment, no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+      "evenHandedStatement": "The same thirteen questions were put to all six rails, in the same fixed order, against each rail's own primary documentation: twelve on a single date (2026-10-09) and the thirteenth, offline verifiability, on a single later date (2026-10-10).",
+      "feeQuotation": {
+        "appliesTo": [
+          "fees",
+          "feeBearer"
+        ],
+        "evenHandedStatement": "Every rail's fee facts are quoted from that rail's own published fee documentation, retrieved on the same date by the same procedure.",
+        "kind": "fee_quotation",
+        "quotationStatement": "These fee facts are a quotation of published fee documentation, not a recommendation: no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+        "sourceStatement": "Each fee fact is quoted from the rail's own published fee documentation at the source URL given beside it, retrieved on 2026-10-09.",
+        "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md#fee-adjacent-cells-kind-fee_quotation"
+      },
+      "fixedOrderingStatement": "Rails are listed alphabetically by rail name. That ordering is fixed and carries no performance meaning.",
+      "kind": "documentation_profile",
+      "profile": "level1-documentation-profile",
+      "sourcesStatement": "Every documentation-derived cell cites the primary source it rests on, by URL, with the date it was retrieved.",
+      "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md"
+    }
+  }
+}

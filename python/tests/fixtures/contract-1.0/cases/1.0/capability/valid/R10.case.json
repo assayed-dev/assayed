@@ -1,0 +1,595 @@
+{
+  "shape": "capability",
+  "rule": "The served R10 credential with railName removed, railKey added and credentialSchema added.",
+  "expect": {
+    "valid": true,
+    "leaves": []
+  },
+  "instance": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://oracle.agentic-paybench.dev/schema/capability.context.jsonld"
+    ],
+    "credentialSubject": {
+      "ambiguityBound": {
+        "boundField": "valid_before",
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/transactions/spec-tempo-transaction.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/tips/tip-1009.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/upgrades/t11.md"
+            }
+          ]
+        },
+        "statement": "The Tempo Transaction carries an optional valid_before expiration timestamp that the payer signs, and the Tempo charge method draft has the client sign with validBefore no later than the challenge expires auth-param, within which the server may submit. TIP-1009 expiring-nonce transactions require validBefore and reject transactions outside a protocol maximum window.",
+        "value": "bounded-in-signed-artefact"
+      },
+      "bundle": {
+        "authorizationModel": "pending",
+        "disputeMechanism": "pending",
+        "refundSupport": {
+          "disposition": "positive",
+          "provenance": {
+            "label": "documentation-derived",
+            "layer": "both",
+            "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+            "profile": "documentation_profile",
+            "retrievedAt": "2026-10-09",
+            "sources": [
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/intents/draft-payment-intent-charge-00.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://mpp.dev/advanced/refunds.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://tempo.xyz/developers/docs/protocol/blockspace/consensus.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://tempo.xyz/developers/docs/protocol/tips/tip-1009.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+              }
+            ]
+          },
+          "statement": "At the protocol layer the charge intent draft states reversibility is method-dependent and neither the core nor the Tempo method draft defines a refund. The mpp.dev refunds page (operator layer) states that refunds in the charge flow are out-of-protocol transfers back to the client. The chain documentation states that finalized blocks cannot be reverted, so no reversal or chargeback path exists at the settlement layer in the documents read.",
+          "value": [
+            {
+              "conditions": "Out-of-protocol: the Machine Payments Protocol defines no refund protocol; for the charge flow the server may send funds back to the address in the credential source field by an ordinary on-chain transfer.",
+              "feeBorneBy": "not stated",
+              "initiatedBy": "resource server (payee), at its discretion",
+              "kind": "refund"
+            },
+            {
+              "conditions": "Pull mode only: a client-signed transaction that the server does not broadcast before its valid_before passes is rejected by the chain, so no value moves; this is a lapse, not a return of settled value.",
+              "feeBorneBy": "not stated",
+              "initiatedBy": "none (lapse)",
+              "kind": "cancellation of an unsettled authorization"
+            }
+          ]
+        },
+        "sanctionsScreening": "pending"
+      },
+      "custodyModel": "pending",
+      "declaredRateLimits": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/api/rate-limits.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/api/rpc.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/quickstart/connection-details.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+            }
+          ]
+        },
+        "scope": "hosted Tempo API, per API key and per client IP; not stated for the public JSON-RPC endpoint",
+        "statement": "Tempo Labs declares default rate limits for the hosted Tempo API in fixed one-minute windows, with separate defaults for API-key and anonymous callers, and states the authoritative limit is the RateLimit-Limit response header. The API reference describes direct JSON-RPC access as outside the stable API contract with no availability guarantees. The core draft advises servers to rate-limit challenges and verification attempts but declares no figure.",
+        "value": "declared"
+      },
+      "displayName": "Machine Payments Protocol on Tempo",
+      "errorCatalogue": {
+        "address": "https://paymentauth.org/problems/",
+        "disposition": "positive",
+        "enumeration": "Problem Details types (RFC 9457) under the paymentauth.org base URI; Tempo API error.code values",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://paymentauth.org/problems/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/api/errors.md"
+            }
+          ]
+        },
+        "statement": "The core draft defines a table of payment error codes delivered as RFC 9457 Problem Details types under a canonical base URI, and the paymentauth.org problems page lists the same core types plus session types. The Tempo charge method draft refers failures to HTTP status codes and Problem Details without adding types. The Tempo API errors page lists stable error.code values for the hosted API.",
+        "value": "published"
+      },
+      "feeBearer": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "fee_quotation",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/fees/spec-fee.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/fees.md"
+            }
+          ]
+        },
+        "statement": "The Tempo charge method draft makes the fee bearer a per-challenge choice: with methodDetails.feePayer false or omitted the client sets the fee token and arranges payment of the fee; with feePayer true the server commits to paying the fee and may recover the cost through pricing. The Tempo fee specification (chain layer, operator Tempo Labs) states that without a fee payer signature the sender pays, and that a fee payer signature authorizes a third party to pay; fees go to the block proposer.",
+        "value": "set per challenge: paying agent by default, resource server when the challenge sets feePayer; recovery: stated (the server may recover the cost through pricing)"
+      },
+      "fees": {
+        "headlineFee": "pending",
+        "model": "pending"
+      },
+      "finalityModelClass": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/blockspace/consensus.md"
+            }
+          ]
+        },
+        "statement": "The Tempo chain documentation (operator Tempo Labs) states that Tempo uses Simplex BFT consensus with deterministic finality and that a finalized block cannot be reverted; integrators are told to treat finalized blocks as irreversible.",
+        "value": "deterministic"
+      },
+      "id": "urn:agentic-paybench:rail:R10",
+      "notice": {
+        "documentationStatement": "This is a documentation profile, not a recommendation: every cell states what a specification or an operator's own documentation says, no number in this document was produced by executing a payment, no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+        "evenHandedStatement": "The same thirteen questions were put to all six rails, in the same fixed order, against each rail's own primary documentation: twelve on a single date (2026-10-09) and the thirteenth, offline verifiability, on a single later date (2026-10-10).",
+        "feeQuotation": {
+          "appliesTo": [
+            "fees",
+            "feeBearer"
+          ],
+          "evenHandedStatement": "Every rail's fee facts are quoted from that rail's own published fee documentation, retrieved on the same date by the same procedure.",
+          "kind": "fee_quotation",
+          "quotationStatement": "These fee facts are a quotation of published fee documentation, not a recommendation: no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+          "sourceStatement": "Each fee fact is quoted from the rail's own published fee documentation at the source URL given beside it, retrieved on 2026-10-09.",
+          "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md#fee-adjacent-cells-kind-fee_quotation"
+        },
+        "fixedOrderingStatement": "Rails are listed alphabetically by rail name. That ordering is fixed and carries no performance meaning.",
+        "kind": "documentation_profile",
+        "profile": "level1-documentation-profile",
+        "sourcesStatement": "Every documentation-derived cell cites the primary source it rests on, by URL, with the date it was retrieved.",
+        "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md"
+      },
+      "observerPrivacyExposure": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/zones/accounts.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/ecosystem/block-explorers.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/payment-methods/tempo/charge.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            }
+          ]
+        },
+        "statement": "The Tempo documentation states that on Tempo Mainnet anyone can read any account balance and that the public explorer shows transactions, accounts and token activity. The method draft settles by TIP-20 transfer or transferWithMemo calls and defines an optional bytes32 memo; the mpp.dev Tempo charge page states the mppx client adds a challenge-bound attribution memo to the primary transfer. The core draft asks payment methods to support pseudonymous options where possible.",
+        "value": "payer identifier: public ledger address (Tempo account); amount: visible on the public ledger (TIP-20 transfer); memo: an attribution memo bound to the challenge is carried on the primary transfer when mppx is used, and an optional bytes32 memo field exists in the method draft; linkable on a public ledger: yes"
+      },
+      "offlineVerifiability": {
+        "disposition": "confirmed-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-10",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://mpp.dev/protocol/receipts.md"
+            }
+          ]
+        },
+        "statement": "The Payment-Receipt defined by the Machine Payments Protocol core draft is a plain JSON object with no signature field, and neither the core draft nor the mpp.dev receipts page addresses signing or offline verification. The receipt carries a transaction reference, so establishing the outcome is a read of that transaction on the Tempo chain.",
+        "value": "receipt: an unsigned acknowledgment by the server, with no signature field defined; offline verification: not addressed by the core draft or the receipts page; establishing the outcome: a read of the referenced transaction on the Tempo chain"
+      },
+      "outcomeKnowledge": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/protocol/receipts.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/blockspace/consensus.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/ecosystem/block-explorers.md"
+            }
+          ]
+        },
+        "statement": "In pull mode the server broadcasts the signed transaction and reports success through a Payment-Receipt carrying the transaction hash, so knowledge at submission passes through the payee; the Tempo chain documentation then states that finalized blocks can be queried through standard JSON-RPC and that a public explorer shows transactions and accounts, so the arbiter is readable without the payee. In push mode the client broadcasts and can read the chain itself.",
+        "value": "mediated-then-trustless"
+      },
+      "railId": "R10",
+      "railKey": "machine-payments-protocol-tempo",
+      "retryIdempotency": {
+        "disposition": "partial-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/intents/draft-payment-intent-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/tips/tip-1009.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk/typescript/server/Method.tempo.charge.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/transactions/spec-tempo-transaction.md"
+            }
+          ]
+        },
+        "statement": "The core draft requires single-use proof semantics and concurrent-request protection, and the charge intent draft requires each challenge id to be single-use; the Tempo method draft names chain ID binding, nonce consumption and validity windows. At the chain layer TIP-1009 states that a transaction hash cannot execute twice but that changing validBefore produces a different hash, so a freshly signed transaction is a distinct transaction. In pull mode the server broadcasts, so another credential for a consumed challenge is rejected before broadcast; in push mode the client broadcasts before presenting the credential, and no document read says whether a second client-broadcast transaction for the same challenge is prevented. The mppx SDK (operator layer) claims transaction hashes and proof challenge IDs in a replay store.",
+        "value": "identical credential: rejected (single-use proof, MUST); freshly signed transaction: a distinct transaction at the chain layer; second client broadcast in push mode: not addressed; deduplication: single-use challenge (protocol), replay store (mppx SDK)"
+      },
+      "sdkLanguages": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk/features.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk/typescript.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk/python.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk/rust.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk/go.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk/ruby.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/sdk/go.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/sdk/rust.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/sdk/python.md"
+            }
+          ]
+        },
+        "statement": "mpp.dev lists five official Machine Payments Protocol SDKs (TypeScript, Python, Rust, Go, Ruby), and its feature matrix marks the Tempo method and charge intent as supported in all five. The Tempo documentation separately lists chain SDKs; Foundry is listed as tooling and is not counted as a language SDK.",
+        "value": [
+          {
+            "language": "TypeScript",
+            "package": "mppx (github.com/wevm/mppx), Machine Payments Protocol reference implementation, Tempo charge supported",
+            "source": "https://mpp.dev/sdk.md"
+          },
+          {
+            "language": "Python",
+            "package": "pympp (github.com/tempoxyz/pympp), Tempo charge supported",
+            "source": "https://mpp.dev/sdk/python.md"
+          },
+          {
+            "language": "Rust",
+            "package": "mpp crate (github.com/tempoxyz/mpp-rs), Tempo charge supported",
+            "source": "https://mpp.dev/sdk/rust.md"
+          },
+          {
+            "language": "Go",
+            "package": "github.com/tempoxyz/mpp-go, Tempo charge supported",
+            "source": "https://mpp.dev/sdk/go.md"
+          },
+          {
+            "language": "Ruby",
+            "package": "mpp-rb (github.com/stripe/mpp-rb), Tempo charge supported",
+            "source": "https://mpp.dev/sdk/ruby.md"
+          },
+          {
+            "language": "TypeScript (chain)",
+            "package": "Tempo extensions for Viem and Wagmi",
+            "source": "https://tempo.xyz/developers/docs/sdk/typescript.md"
+          },
+          {
+            "language": "Go (chain)",
+            "package": "github.com/tempoxyz/tempo-go",
+            "source": "https://tempo.xyz/developers/docs/sdk/go.md"
+          },
+          {
+            "language": "Rust (chain)",
+            "package": "tempo-alloy (github.com/tempoxyz/tempo)",
+            "source": "https://tempo.xyz/developers/docs/sdk/rust.md"
+          },
+          {
+            "language": "Python (chain)",
+            "package": "pytempo",
+            "source": "https://tempo.xyz/developers/docs/sdk/python.md"
+          }
+        ]
+      },
+      "settlesIndependently": true,
+      "specificationPin": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/intents/draft-payment-intent-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/tempo/draft-tempo-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/tempoxyz/mpp-specs/commits?path=specs/core/draft-httpauth-payment-01.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/tempoxyz/mpp-specs/commits?path=specs/intents/draft-payment-intent-charge-00.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/tempoxyz/mpp-specs/commits?path=specs/methods/tempo/draft-tempo-charge-00.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/tempoxyz/mpp-specs/commits?path=specs/core/draft-httpauth-payment-00.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs/protocol/transactions/spec-tempo-transaction.md"
+            }
+          ]
+        },
+        "statement": "The payment flow is defined by the core Payment HTTP Authentication Scheme draft, the charge intent draft and the Tempo charge method draft in tempoxyz/mpp-specs, with the Tempo transaction format defined on the Tempo documentation site. Last-change dates are the last commits touching each file per the GitHub commits API.",
+        "value": [
+          {
+            "document": "Payment HTTP Authentication Scheme",
+            "lastChanged": "2026-09-21",
+            "url": "https://github.com/tempoxyz/mpp-specs/blob/main/specs/core/draft-httpauth-payment-01.md",
+            "version": "draft 01"
+          },
+          {
+            "document": "Charge intent",
+            "lastChanged": "2026-08-18",
+            "url": "https://github.com/tempoxyz/mpp-specs/blob/main/specs/intents/draft-payment-intent-charge-00.md",
+            "version": "draft 00"
+          },
+          {
+            "document": "Tempo charge method",
+            "lastChanged": "2026-10-05",
+            "url": "https://github.com/tempoxyz/mpp-specs/blob/main/specs/methods/tempo/draft-tempo-charge-00.md",
+            "version": "draft 00"
+          },
+          {
+            "document": "Tempo Transactions Specification",
+            "lastChanged": "not stated",
+            "url": "https://tempo.xyz/developers/docs/protocol/transactions/spec-tempo-transaction",
+            "version": "not stated"
+          }
+        ]
+      },
+      "statusPage": {
+        "addresses": [
+          "https://status.tempo.xyz/"
+        ],
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Tempo Labs (chain and hosted API)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://status.tempo.xyz/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/docs.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://tempo.xyz/developers/llms.txt"
+            }
+          ]
+        },
+        "statement": "The Tempo homepage links a Status page at status.tempo.xyz. No status page link was found on mpp.dev or in the Tempo developer documentation index.",
+        "value": "published"
+      },
+      "supportedAssets": "pending"
+    },
+    "issuer": "did:jwk:eyJrdHkiOiJFQyIsIngiOiIyVkd2eGFmSXhtOGpWYmJ3VXkwWXlMOVM4UHhqVF9HOWNpX3dHdVg3cmg4IiwieSI6IkFRX01aOEdHMnhyeE0yOHhtRjZJbkpRWjBNRktEbFpjVmtlSHNvYVM0ZTQiLCJjcnYiOiJQLTI1NiJ9",
+    "type": [
+      "VerifiableCredential",
+      "RailCapabilityCredential"
+    ],
+    "validFrom": "2026-07-17T00:00:00Z",
+    "credentialSchema": {
+      "id": "https://everydayai.link/schema/contract/1.0/capability",
+      "type": "JsonSchema"
+    }
+  }
+}

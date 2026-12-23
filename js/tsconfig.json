@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2022", "dom"]
+  },
+  "files": ["capabilities.js", "capabilities.d.ts", "index.js", "index.d.ts", "types-usage.ts"]
+}

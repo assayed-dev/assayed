@@ -1,0 +1,7 @@
+# Test-only requirements for the provider's own suite; not dependencies of the package.
+# Install them into the test environment under Airflow's constraints, for example:
+#   uv pip install -c https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.12.txt -r tests/requirements-test.txt
+# The Oracle database provider is here only for the test that the two connection types do not clash.
+apache-airflow-providers-oracle==4.7.1
+apache-airflow-providers-common-ai==1.3.0
+pytest==9.2.0

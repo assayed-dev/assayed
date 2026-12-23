@@ -1,0 +1,19 @@
+{
+  "shape": "rail",
+  "rule": "A rail that documents one ordering carries no flow.",
+  "expect": {
+    "valid": false,
+    "leaves": [
+      [
+        "",
+        "not"
+      ]
+    ]
+  },
+  "instance": {
+    "railKey": "machine-payments-protocol-lightning",
+    "environment": "test",
+    "network": "lightning-regtest",
+    "flow": "push"
+  }
+}

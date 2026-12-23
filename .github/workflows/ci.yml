@@ -1,0 +1,98 @@
+name: ci
+
+# The commands of README.md, section "Running the tests", plus the release files built from this tree
+# with their SHA-256 hashes printed, and the checks those files pass before any upload. Read-only token,
+# no secrets, every action pinned to a full commit hash.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Every tracked file is listed in public-manifest.toml with its reason
+        run: python3 -m unittest discover -s tests
+
+  python-reader:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.19"
+          enable-cache: false
+      - name: The Python reader's suite
+        working-directory: python
+        run: uv venv --python ${{ matrix.python }} && uv pip install '.[verify]' -r tests/requirements-contract.txt && .venv/bin/python -m unittest discover -s tests
+
+  javascript-reader:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.22.2"
+          package-manager-cache: false
+      - name: The JavaScript reader's suite and type check
+        working-directory: js
+        run: npm ci && npm test && npm run typecheck
+
+  airflow-provider:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.19"
+          enable-cache: false
+      - name: The provider's suite, in the environment it was tested in
+        working-directory: airflow
+        run: uv venv --python 3.12 && uv pip install -r tests/tested-environment.txt ../python '.[ai,verify]' && .venv/bin/python -m pytest tests
+
+  release-files:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.19"
+          enable-cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.22.2"
+          package-manager-cache: false
+      - name: Build the five release files and print their SHA-256 hashes
+        run: |
+          uv build --python 3.12 --build-constraint release/build-constraints.txt --out-dir dist python
+          uv build --python 3.12 --build-constraint release/build-constraints.txt --out-dir dist airflow
+          (cd js && npm pack --pack-destination ../dist)
+          (cd dist && sha256sum -- * | sort -k2)
+      - name: The checks the release files pass before any upload
+        run: |
+          python3 -I release/check_artefacts.py dist/assayed-*.tar.gz dist/assayed-*-py3-none-any.whl dist/assayed-*.tgz
+          python3 -I release/negative_controls.py dist/assayed-*.tar.gz dist/assayed-*-py3-none-any.whl dist/assayed-*.tgz "$RUNNER_TEMP/reader-controls"
+          python3 -I release/check_provider_artefacts.py dist/airflow_provider_assayed-*.tar.gz dist/airflow_provider_assayed-*-py3-none-any.whl
+          python3 -I release/provider_negative_controls.py dist/airflow_provider_assayed-*.tar.gz dist/airflow_provider_assayed-*-py3-none-any.whl "$RUNNER_TEMP/provider-controls"

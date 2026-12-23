@@ -1,0 +1,19 @@
+{
+  "shape": "rail",
+  "rule": "Each rail's orderings are its own.",
+  "expect": {
+    "valid": false,
+    "leaves": [
+      [
+        "/flow",
+        "enum"
+      ]
+    ]
+  },
+  "instance": {
+    "railKey": "machine-payments-protocol-tempo",
+    "environment": "test",
+    "network": "eip155:42431",
+    "flow": "upfront"
+  }
+}

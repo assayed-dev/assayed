@@ -1,0 +1,42 @@
+name: live-record
+
+# Once a day, the Airflow provider's system test (airflow/tests/system/test_live_record.py) against the
+# live published record at https://data.assayed.dev/: plain GET requests for public files, with no
+# credentials and no secrets. Then its negative control: the same test against a local copy of the record
+# with planted faults, which it must fail. Read-only token; every action pinned to a full commit hash.
+#
+# The test's requests carry the provider's User-Agent with " system-test" appended. When the company
+# counts use of the provider from the site's request logs, it leaves out requests whose User-Agent ends
+# in " system-test". A failed run reports on the company's published record or the provider, not on any rail.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.19"
+          enable-cache: false
+      - name: The provider, in the environment it was tested in
+        working-directory: airflow
+        run: uv venv --python 3.12 && uv pip install -r tests/tested-environment.txt ../python '.[ai,verify]'
+      - name: The provider's system test against the live record at https://data.assayed.dev/
+        working-directory: airflow
+        env:
+          ASSAYED_LIVE: "1"
+        run: .venv/bin/python -m pytest -p no:cacheprovider -v tests/system
+      - name: Its negative control, the same test against a local copy with planted faults, which it must fail
+        working-directory: airflow
+        run: .venv/bin/python -I tests/system/negative_controls.py

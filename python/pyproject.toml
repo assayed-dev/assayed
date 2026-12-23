@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "assayed"
+version = "0.1.0"
+description = "Wilson score intervals, and a read-only client for published, sourced capability data on payment methods for software agents. No required dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Everyday AI Ltd", email = "mblake@everydayai.link" }]
+keywords = ["statistics", "confidence-interval", "wilson", "measurement", "agent-payments", "capability-data", "verifiable-credentials"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+verify = ["cryptography>=42"]
+
+[project.urls]
+Homepage = "https://everydayai.link/"
+Source = "https://github.com/assayed-dev/assayed"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assayed"]
+
+# The source archive carries the package, its licence files, the README and the changelog only: not the
+# tests, whose fixtures are copies of the publisher's signed files and are not this package's to
+# redistribute, and not the tools.
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/README.md", "/LICENSE", "/NOTICE", "/CHANGELOG.md"]

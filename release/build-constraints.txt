@@ -1,0 +1,9 @@
+# The build backend and its dependencies, pinned exactly, for building the release files of both Python
+# packages (uv build --build-constraint release/build-constraints.txt). With these versions the files
+# the same source builds into byte-identical files.
+hatchling==1.33.0
+packaging==26.4
+pathspec==1.1.1
+pluggy==1.7.0
+tomlkit==0.15.3
+trove-classifiers==2026.9.21.13

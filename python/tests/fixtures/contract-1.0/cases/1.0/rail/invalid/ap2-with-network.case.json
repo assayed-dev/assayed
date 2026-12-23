@@ -1,0 +1,18 @@
+{
+  "shape": "rail",
+  "rule": "The AP2 rail has no ledger network.",
+  "expect": {
+    "valid": false,
+    "leaves": [
+      [
+        "",
+        "not"
+      ]
+    ]
+  },
+  "instance": {
+    "railKey": "ap2-mandate",
+    "environment": "test",
+    "network": "eip155:84532"
+  }
+}

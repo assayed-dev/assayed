@@ -1,0 +1,1087 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://everydayai.link/schema/contract/1.0/rail",
+  "title": "Which rail",
+  "description": "Names one payment rail from the company's closed rail list, and the network, facilitator and payment flow where they apply. The rail is named by railKey; railId, where given, must match it. Every value below is checked against the rail table in $defs.table, so a record naming x402 on Base with a Solana network, or with a network of the other environment, is refused.",
+  "type": "object",
+  "required": [
+    "railKey",
+    "environment"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "railKey": {
+      "$ref": "#/$defs/railKey"
+    },
+    "railId": {
+      "$ref": "#/$defs/railId"
+    },
+    "environment": {
+      "description": "test for a payment on a test network, live for a payment on a live network. The rail table lists each rail's networks for each environment, and a network of the other environment is refused. This schema says only what a record means; whether a record about a live payment is sent, or accepted where it is sent, is decided by the sender's and the receiver's own checks.",
+      "enum": [
+        "test",
+        "live"
+      ]
+    },
+    "network": {
+      "$ref": "#/$defs/network"
+    },
+    "facilitator": {
+      "$ref": "#/$defs/facilitator"
+    },
+    "flow": {
+      "$ref": "#/$defs/flow"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/keyRules"
+    },
+    {
+      "$ref": "#/$defs/idRules"
+    }
+  ],
+  "$defs": {
+    "railKey": {
+      "description": "The rail's descriptive key, of the form protocol-method, with the protocol written in full. Opaque: never split on hyphens. Not unique: rails that differ only by facilitator share a key and differ in the facilitator field. A key is never renamed once published, and a retired key is never reused. It never names a facilitator or an operator.",
+      "enum": [
+        "x402-base",
+        "x402-stellar",
+        "ap2-mandate",
+        "x402-solana",
+        "machine-payments-protocol-tempo",
+        "machine-payments-protocol-lightning"
+      ]
+    },
+    "railId": {
+      "description": "The company's rail number. A number stands for exactly one railKey and facilitator pair, while one railKey can have several numbers.",
+      "enum": [
+        "R1",
+        "R2",
+        "R6",
+        "R9",
+        "R10",
+        "R11"
+      ]
+    },
+    "network": {
+      "description": "The network, as a CAIP-2 chain identifier where a namespace exists (https://github.com/ChainAgnostic/namespaces). lightning-regtest and lightning-mainnet are the company's own values, written without a colon because CAIP has no Lightning namespace; they are not CAIP-2 identifiers. Absent only where the rail has no ledger network.",
+      "enum": [
+        "eip155:84532",
+        "stellar:testnet",
+        "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "eip155:42431",
+        "lightning-regtest",
+        "eip155:8453",
+        "stellar:pubnet",
+        "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "eip155:4217",
+        "lightning-mainnet"
+      ]
+    },
+    "facilitator": {
+      "description": "The facilitator named in the rail's published capability data, where the rail is defined by one; other for a facilitator not on this list; unknown where the payer cannot tell which facilitator settled.",
+      "enum": [
+        "coinbase-developer-platform",
+        "openzeppelin",
+        "other",
+        "unknown"
+      ]
+    },
+    "flow": {
+      "description": "The payment ordering, where the rail documents more than one; absent where it documents one. For x402: authorization or upfront. For the Machine Payments Protocol on Tempo: pull, in which the payer signs a transaction and the seller broadcasts it, or push, in which the payer broadcasts the transaction itself and sends its reference.",
+      "enum": [
+        "authorization",
+        "upfront",
+        "pull",
+        "push"
+      ]
+    },
+    "keyRules": {
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railKey"
+            ],
+            "properties": {
+              "railKey": {
+                "const": "x402-base"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railId": {
+                "enum": [
+                  "R1"
+                ]
+              },
+              "facilitator": {
+                "enum": [
+                  "coinbase-developer-platform",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "flow": {
+                "enum": [
+                  "authorization",
+                  "upfront"
+                ]
+              }
+            },
+            "required": [
+              "network"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "test"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "eip155:84532"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "live"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "eip155:8453"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railKey"
+            ],
+            "properties": {
+              "railKey": {
+                "const": "x402-stellar"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railId": {
+                "enum": [
+                  "R2"
+                ]
+              },
+              "facilitator": {
+                "enum": [
+                  "openzeppelin",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "flow": {
+                "enum": [
+                  "authorization",
+                  "upfront"
+                ]
+              }
+            },
+            "required": [
+              "network"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "test"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "stellar:testnet"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "live"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "stellar:pubnet"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railKey"
+            ],
+            "properties": {
+              "railKey": {
+                "const": "ap2-mandate"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railId": {
+                "enum": [
+                  "R6"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "network"
+                  ]
+                },
+                {
+                  "required": [
+                    "facilitator"
+                  ]
+                },
+                {
+                  "required": [
+                    "flow"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railKey"
+            ],
+            "properties": {
+              "railKey": {
+                "const": "x402-solana"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railId": {
+                "enum": [
+                  "R9"
+                ]
+              },
+              "facilitator": {
+                "enum": [
+                  "other",
+                  "unknown"
+                ]
+              },
+              "flow": {
+                "enum": [
+                  "authorization",
+                  "upfront"
+                ]
+              }
+            },
+            "required": [
+              "network"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "test"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "live"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railKey"
+            ],
+            "properties": {
+              "railKey": {
+                "const": "machine-payments-protocol-tempo"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railId": {
+                "enum": [
+                  "R10"
+                ]
+              },
+              "flow": {
+                "enum": [
+                  "pull",
+                  "push"
+                ]
+              }
+            },
+            "required": [
+              "network"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "test"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "eip155:42431"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "live"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "eip155:4217"
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "facilitator"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railKey"
+            ],
+            "properties": {
+              "railKey": {
+                "const": "machine-payments-protocol-lightning"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railId": {
+                "enum": [
+                  "R11"
+                ]
+              }
+            },
+            "required": [
+              "network"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "test"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "lightning-regtest"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "environment"
+                  ],
+                  "properties": {
+                    "environment": {
+                      "const": "live"
+                    }
+                  }
+                },
+                "then": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "enum": [
+                        "lightning-mainnet"
+                      ]
+                    }
+                  }
+                }
+              }
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "facilitator"
+                  ]
+                },
+                {
+                  "required": [
+                    "flow"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "idRules": {
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R1"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "x402-base"
+              },
+              "facilitator": {
+                "const": "coinbase-developer-platform"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R2"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "x402-stellar"
+              },
+              "facilitator": {
+                "const": "openzeppelin"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R6"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "ap2-mandate"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R9"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "x402-solana"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R10"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "machine-payments-protocol-tempo"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R11"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "machine-payments-protocol-lightning"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "keyMatchesId": {
+      "description": "Used by the capability list: a railId's railKey is the one the table gives it.",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R1"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "x402-base"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R2"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "x402-stellar"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R6"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "ap2-mandate"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R9"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "x402-solana"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R10"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "machine-payments-protocol-tempo"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "railId"
+            ],
+            "properties": {
+              "railId": {
+                "const": "R11"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "railKey": {
+                "const": "machine-payments-protocol-lightning"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "table": {
+      "description": "The rail table: one row per railId, with the rail's networks for each environment. The rules in keyRules and idRules are written from these rows, and a test checks that they agree.",
+      "$defs": {
+        "R1": {
+          "type": "object",
+          "properties": {
+            "railId": {
+              "const": "R1"
+            },
+            "railKey": {
+              "const": "x402-base"
+            },
+            "protocol": {
+              "const": "x402"
+            },
+            "scheme": {
+              "const": "exact"
+            },
+            "method": {
+              "const": "base"
+            },
+            "networks": {
+              "type": "object",
+              "properties": {
+                "test": {
+                  "const": [
+                    "eip155:84532"
+                  ]
+                },
+                "live": {
+                  "const": [
+                    "eip155:8453"
+                  ]
+                }
+              }
+            },
+            "facilitator": {
+              "const": "coinbase-developer-platform"
+            },
+            "flows": {
+              "const": [
+                "authorization",
+                "upfront"
+              ]
+            }
+          }
+        },
+        "R2": {
+          "type": "object",
+          "properties": {
+            "railId": {
+              "const": "R2"
+            },
+            "railKey": {
+              "const": "x402-stellar"
+            },
+            "protocol": {
+              "const": "x402"
+            },
+            "scheme": {
+              "const": "exact"
+            },
+            "method": {
+              "const": "stellar"
+            },
+            "networks": {
+              "type": "object",
+              "properties": {
+                "test": {
+                  "const": [
+                    "stellar:testnet"
+                  ]
+                },
+                "live": {
+                  "const": [
+                    "stellar:pubnet"
+                  ]
+                }
+              }
+            },
+            "facilitator": {
+              "const": "openzeppelin"
+            },
+            "flows": {
+              "const": [
+                "authorization",
+                "upfront"
+              ]
+            }
+          }
+        },
+        "R6": {
+          "type": "object",
+          "properties": {
+            "railId": {
+              "const": "R6"
+            },
+            "railKey": {
+              "const": "ap2-mandate"
+            },
+            "protocol": {
+              "const": "ap2"
+            },
+            "networks": {
+              "type": "object",
+              "properties": {
+                "test": {
+                  "const": []
+                },
+                "live": {
+                  "const": []
+                }
+              }
+            }
+          }
+        },
+        "R9": {
+          "type": "object",
+          "properties": {
+            "railId": {
+              "const": "R9"
+            },
+            "railKey": {
+              "const": "x402-solana"
+            },
+            "protocol": {
+              "const": "x402"
+            },
+            "scheme": {
+              "const": "exact"
+            },
+            "method": {
+              "const": "solana"
+            },
+            "networks": {
+              "type": "object",
+              "properties": {
+                "test": {
+                  "const": [
+                    "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1"
+                  ]
+                },
+                "live": {
+                  "const": [
+                    "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+                  ]
+                }
+              }
+            },
+            "flows": {
+              "const": [
+                "authorization",
+                "upfront"
+              ]
+            }
+          }
+        },
+        "R10": {
+          "type": "object",
+          "properties": {
+            "railId": {
+              "const": "R10"
+            },
+            "railKey": {
+              "const": "machine-payments-protocol-tempo"
+            },
+            "protocol": {
+              "const": "machine-payments-protocol"
+            },
+            "scheme": {
+              "const": "charge"
+            },
+            "method": {
+              "const": "tempo"
+            },
+            "networks": {
+              "type": "object",
+              "properties": {
+                "test": {
+                  "const": [
+                    "eip155:42431"
+                  ]
+                },
+                "live": {
+                  "const": [
+                    "eip155:4217"
+                  ]
+                }
+              }
+            },
+            "flows": {
+              "const": [
+                "pull",
+                "push"
+              ]
+            }
+          }
+        },
+        "R11": {
+          "type": "object",
+          "properties": {
+            "railId": {
+              "const": "R11"
+            },
+            "railKey": {
+              "const": "machine-payments-protocol-lightning"
+            },
+            "protocol": {
+              "const": "machine-payments-protocol"
+            },
+            "scheme": {
+              "const": "charge"
+            },
+            "method": {
+              "const": "lightning"
+            },
+            "networks": {
+              "type": "object",
+              "properties": {
+                "test": {
+                  "const": [
+                    "lightning-regtest"
+                  ]
+                },
+                "live": {
+                  "const": [
+                    "lightning-mainnet"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Every pattern ends in $(?!\\n): Python's re.search, which Python jsonschema uses, lets $ match before a final newline, and the lookahead refuses that, so Python jsonschema and Ajv refuse the same values. Patterns use [0-9], never \\d, for the same reason."
+}

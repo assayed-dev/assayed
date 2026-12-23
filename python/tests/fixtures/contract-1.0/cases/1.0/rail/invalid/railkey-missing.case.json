@@ -1,0 +1,18 @@
+{
+  "shape": "rail",
+  "rule": "The rail is named by railKey.",
+  "expect": {
+    "valid": false,
+    "leaves": [
+      [
+        "",
+        "required"
+      ]
+    ]
+  },
+  "instance": {
+    "railId": "R1",
+    "environment": "test",
+    "network": "eip155:84532"
+  }
+}

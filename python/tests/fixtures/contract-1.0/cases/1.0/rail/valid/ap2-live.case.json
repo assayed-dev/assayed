@@ -1,0 +1,13 @@
+{
+  "shape": "rail",
+  "rule": "The AP2 rail in the live environment: still no network.",
+  "expect": {
+    "valid": true,
+    "leaves": []
+  },
+  "instance": {
+    "railKey": "ap2-mandate",
+    "railId": "R6",
+    "environment": "live"
+  }
+}

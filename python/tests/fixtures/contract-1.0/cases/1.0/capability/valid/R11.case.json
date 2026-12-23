@@ -1,0 +1,636 @@
+{
+  "shape": "capability",
+  "rule": "The served R11 credential with railName removed, railKey added and credentialSchema added.",
+  "expect": {
+    "valid": true,
+    "leaves": []
+  },
+  "instance": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://oracle.agentic-paybench.dev/schema/capability.context.jsonld"
+    ],
+    "credentialSubject": {
+      "ambiguityBound": {
+        "boundField": "HTLC cltv_expiry (protocol layer; not documented as exposed on the Spark path)",
+        "disposition": "partial-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/07-routing-gossip.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/02-peer-protocol.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/learn/lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/withdraw-to-lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/pay-lightning-invoice.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/get-lightning-send-request.md"
+            }
+          ]
+        },
+        "statement": "Protocol half (stated): BOLT 7 has the origin compute HTLC expiries backward from the destination, each hop advertises the blocks it subtracts, and the delta contributes to the time funds are unavailable if the payment fails; BOLT 2 gates failure on downstream resolution and derives an upper allowance in blocks from stated assumptions. Operator half (not stated as a bound available to the agent): on the Spark path the hosted Lightning payment provider builds the route; payLightningInvoice returns no expiry field, the Spark overview says operators lock the sender leaves until a specified time, and the wallet guide says the swap expiry is not a guaranteed refund time.",
+        "value": "bounded-per-route"
+      },
+      "bundle": {
+        "authorizationModel": "pending",
+        "disputeMechanism": "pending",
+        "refundSupport": {
+          "disposition": "positive",
+          "provenance": {
+            "label": "documentation-derived",
+            "layer": "both",
+            "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+            "profile": "documentation_profile",
+            "retrievedAt": "2026-10-09",
+            "sources": [
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/lightning/bolts/master/00-introduction.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/lightning/bolts/master/02-peer-protocol.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://docs.spark.money/learn/lightning.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://docs.spark.money/wallets/withdraw-to-lightning.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://mpp.dev/advanced/refunds.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/lightning/bolts/master/11-payment-encoding.md"
+              }
+            ]
+          },
+          "statement": "After settlement (preimage revealed) no in-protocol return path exists in the documents read; the method draft says so explicitly. Before settlement, the HTLC can be cancelled or failed back at the protocol layer, and on the Spark path the operator lock lapses at a specified time. Any refund of a settled charge is out-of-protocol and at the payee discretion.",
+          "value": [
+            {
+              "conditions": "Protocol layer: the HTLC was not fulfilled with the preimage; the payer can cancel after a given time, and nodes must fail the incoming HTLC once its cltv_expiry is reached.",
+              "feeBorneBy": "not stated",
+              "initiatedBy": "payer node (spends the HTLC after its timeout) or a downstream node (fails the HTLC back)",
+              "kind": "cancellation of an unsettled authorization"
+            },
+            {
+              "conditions": "Operator layer (Spark): if the specified lock time expires without proof of payment, the operators unlock the sender leaves; the wallet guide states the swap expiry is not a guaranteed refund time and that the SDK has no public client cancellation method for an in-flight send.",
+              "feeBorneBy": "not stated",
+              "initiatedBy": "Spark operators (lapse of the lock)",
+              "kind": "cancellation of an unsettled authorization"
+            },
+            {
+              "conditions": "Out-of-protocol only: the Lightning method draft states settled payments cannot be refunded through the payment channel; mpp.dev states refunds in the charge flow are out-of-protocol. The Lightning draft makes the credential source field optional and forbids servers from requiring it, so the protocol does not supply a refund destination.",
+              "feeBorneBy": "not stated",
+              "initiatedBy": "resource server (payee), at its discretion",
+              "kind": "refund"
+            }
+          ]
+        },
+        "sanctionsScreening": "pending"
+      },
+      "custodyModel": "pending",
+      "declaredRateLimits": {
+        "disposition": "confirmed-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/pay-lightning-invoice.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/get-lightning-send-request.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/withdraw-to-lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/estimate-fees.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/learn/lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/learn/limitations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/learn/trust-model.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet-overview.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/typescript.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/llms.txt"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/payment-methods/lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/payment-methods/lightning/charge.md"
+            }
+          ]
+        },
+        "scope": "Spark Lightning send path",
+        "statement": "None of the Spark wallet SDK or API reference pages read, the Spark limitations page, or the mpp.dev Lightning pages declares a rate or throughput limit for the Spark Lightning send path or the Lightning payment provider. The core draft advises servers to rate-limit challenges but declares no figure.",
+        "value": "not declared in the documents read"
+      },
+      "displayName": "Machine Payments Protocol on Lightning",
+      "errorCatalogue": {
+        "address": "https://github.com/tempoxyz/mpp-specs/blob/main/specs/methods/lightning/draft-lightning-charge-00.md",
+        "disposition": "positive",
+        "enumeration": "Lightning problem types in the method draft (absent from the paymentauth.org index); BOLT 4 failure_code",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/04-onion-routing.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/withdraw-to-lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://paymentauth.org/problems/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/pay-lightning-invoice.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/get-lightning-send-request.md"
+            }
+          ]
+        },
+        "statement": "The Lightning method draft defines four RFC 9457 problem types on top of the core codes. BOLT 4 lists the supported failure_code values returned to the origin node. The Spark pages read publish no error catalogue for payLightningInvoice or getLightningSendRequest; the guide shows one send status value. The paymentauth.org problems index lists core and session types and no Lightning types.",
+        "value": "published"
+      },
+      "feeBearer": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "fee_quotation",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/07-routing-gossip.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/04-onion-routing.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/pay-lightning-invoice.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/estimate-fees.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/payment-methods/lightning/charge.md"
+            }
+          ]
+        },
+        "statement": "Protocol layer (BOLT 7, BOLT 4): the origin node must pay each forwarding node the fee that node advertises, and the amount forwarded to a non-final hop includes the origin-computed fee. Operator layer (Spark, Lightspark): payLightningInvoice takes a required maximum fee the payer will pay, and the Spark fee table lists a fee structure for Spark to Lightning sends. Neither the Machine Payments Protocol Lightning draft nor the Spark pages read say whether the payer recovers the fee from the payee.",
+        "value": "paying agent: the origin node pays forwarding fees; on the Spark path the paying wallet pays a capped routing fee; recovery: not stated"
+      },
+      "fees": {
+        "headlineFee": "pending",
+        "model": "pending"
+      },
+      "finalityModelClass": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/02-peer-protocol.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/00-introduction.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+            }
+          ]
+        },
+        "statement": "BOLT 2 states that knowledge of the payment preimage is irrevocable by definition, and the BOLT glossary defines the preimage as proof that payment has been received. The Machine Payments Protocol Lightning draft states that settlement is final once the preimage is revealed and that the preimage is not revealed until the HTLC resolves.",
+        "value": "preimage-on-settlement"
+      },
+      "id": "urn:agentic-paybench:rail:R11",
+      "notice": {
+        "documentationStatement": "This is a documentation profile, not a recommendation: every cell states what a specification or an operator's own documentation says, no number in this document was produced by executing a payment, no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+        "evenHandedStatement": "The same thirteen questions were put to all six rails, in the same fixed order, against each rail's own primary documentation: twelve on a single date (2026-10-09) and the thirteenth, offline verifiability, on a single later date (2026-10-10).",
+        "feeQuotation": {
+          "appliesTo": [
+            "fees",
+            "feeBearer"
+          ],
+          "evenHandedStatement": "Every rail's fee facts are quoted from that rail's own published fee documentation, retrieved on the same date by the same procedure.",
+          "kind": "fee_quotation",
+          "quotationStatement": "These fee facts are a quotation of published fee documentation, not a recommendation: no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+          "sourceStatement": "Each fee fact is quoted from the rail's own published fee documentation at the source URL given beside it, retrieved on 2026-10-09.",
+          "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md#fee-adjacent-cells-kind-fee_quotation"
+        },
+        "fixedOrderingStatement": "Rails are listed alphabetically by rail name. That ordering is fixed and carries no performance meaning.",
+        "kind": "documentation_profile",
+        "profile": "level1-documentation-profile",
+        "sourcesStatement": "Every documentation-derived cell cites the primary source it rests on, by URL, with the date it was retrieved.",
+        "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md"
+      },
+      "observerPrivacyExposure": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/04-onion-routing.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/11-payment-encoding.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/privacy.md"
+            }
+          ]
+        },
+        "statement": "BOLT 4 states intermediate nodes cannot learn route members beyond their predecessor and successor, and that hops see an ephemeral key for the origin in place of its identity; each hop payload carries the amount to forward. BOLT 11 invoices carry the payee node public key and a payment description. The Lightning method draft calls the payment hash a publicly shareable receipt identifier. Spark states new wallets start with privacy off and public clients can query their Bitcoin balances and transfer history.",
+        "value": "protocol layer: no public payment ledger is described; forwarding hops see the amount to forward and their adjacent nodes, not the origin (ephemeral key) or full route; the invoice carries the payee node public key and a description; the receipt reference (payment hash) is described as publicly shareable. operator layer (Spark): new wallets have privacy off, so public clients can query Bitcoin balances and transfer history unless the owner enables privacy mode"
+      },
+      "offlineVerifiability": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-10",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://mpp.dev/payment-methods/lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+            }
+          ]
+        },
+        "statement": "The Machine Payments Protocol Lightning method and the mpp.dev Lightning page state that the preimage is verified by a single hash operation, locally, without contacting any external service. Two limits: the documents describe the server performing that check, and no page read states it from the paying agent's side; and a preimage shows that the invoice was settled, not which agent paid.",
+        "value": "success outcome: the preimage, checked against the payment hash by one local hash operation with no external service; stated from the server's side, not the paying agent's; a preimage does not identify the payer"
+      },
+      "outcomeKnowledge": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/pay-lightning-invoice.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/withdraw-to-lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/learn/lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/04-onion-routing.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/02-peer-protocol.md"
+            }
+          ]
+        },
+        "statement": "On the profiled Spark path the paying agent learns the outcome by polling the operator: the preimage is not returned by the payment call and must be fetched from getLightningSendRequest, and the incoming-transfer event does not fire for outgoing Lightning sends. The Spark overview describes a Lightning payment provider that pays the invoice and submits proof to the Spark operators. At the protocol layer the routing error channel is documented as unreliable, and no document read describes a public arbiter for a Lightning payment.",
+        "value": "mediated"
+      },
+      "railId": "R11",
+      "railKey": "machine-payments-protocol-lightning",
+      "retryIdempotency": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/04-onion-routing.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/pay-lightning-invoice.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/withdraw-to-lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/11-payment-encoding.md"
+            }
+          ]
+        },
+        "statement": "The core draft requires single-use proofs and the Lightning method draft requires that a consumed challenge is never accepted again, with acceptance and invalidation atomic. BOLT 4 says a final node whose payment hash has already been paid MAY succeed in accepting the HTLC, so another payment to the same hash is not prevented at the protocol layer. On the Spark path, payLightningInvoice takes an optional transferId for retrying the same logical payment, and the docs tell integrators not to create another payment because the original call threw.",
+        "value": "same preimage: not accepted twice (atomic consume-once, MUST); another payment to an already paid hash: MAY be accepted (BOLT 4); deduplication: optional transferId (Spark wallet)"
+      },
+      "sdkLanguages": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/payment-methods/lightning.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/wallets/typescript.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk/features.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/sdk.md"
+            }
+          ]
+        },
+        "statement": "mpp.dev names @buildonspark/lightning-mpp-sdk as the implementation of the Lightning payment method, extending the mppx TypeScript SDK, with Spark as the reference wallet. The Spark documentation documents the TypeScript wallet SDK. The mpp.dev SDK feature matrix lists the Tempo and Stripe methods for its five core SDKs and says additional methods implement their own SDKs; Lightning is not marked in any core SDK.",
+        "value": [
+          {
+            "language": "TypeScript",
+            "package": "@buildonspark/lightning-mpp-sdk (github.com/buildonspark/lightning-mpp-sdk), the Lightning method implementation extending mppx",
+            "source": "https://mpp.dev/payment-methods/lightning.md"
+          },
+          {
+            "language": "TypeScript",
+            "package": "@buildonspark/spark-sdk (Spark wallet SDK, payLightningInvoice)",
+            "source": "https://docs.spark.money/wallets/typescript.md"
+          }
+        ]
+      },
+      "settlesIndependently": true,
+      "specificationPin": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/methods/lightning/draft-lightning-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/core/draft-httpauth-payment-01.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/tempoxyz/mpp-specs/main/specs/intents/draft-payment-intent-charge-00.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/tempoxyz/mpp-specs/commits?path=specs/methods/lightning/draft-lightning-charge-00.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/tempoxyz/mpp-specs/commits?path=specs/core/draft-httpauth-payment-01.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/tempoxyz/mpp-specs/commits?path=specs/intents/draft-payment-intent-charge-00.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/lightning/bolts/commits?path=02-peer-protocol.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/lightning/bolts/commits?path=04-onion-routing.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/lightning/bolts/commits?path=07-routing-gossip.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/lightning/bolts/commits?path=11-payment-encoding.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/lightning/bolts/master/04-onion-routing.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/api-reference/wallet/pay-lightning-invoice.md"
+            }
+          ]
+        },
+        "statement": "The Machine Payments Protocol layer is defined by the Lightning charge method draft (Lightspark authors), the core scheme draft and the charge intent draft in tempoxyz/mpp-specs; the Lightning layer by BOLT 2, 4, 7 and 11 in lightning/bolts. Dates are the last commits touching each file per the GitHub commits API.",
+        "value": [
+          {
+            "document": "Lightning charge method",
+            "lastChanged": "2026-04-16",
+            "url": "https://github.com/tempoxyz/mpp-specs/blob/main/specs/methods/lightning/draft-lightning-charge-00.md",
+            "version": "draft 00"
+          },
+          {
+            "document": "Payment HTTP Authentication Scheme",
+            "lastChanged": "2026-09-21",
+            "url": "https://github.com/tempoxyz/mpp-specs/blob/main/specs/core/draft-httpauth-payment-01.md",
+            "version": "draft 01"
+          },
+          {
+            "document": "Charge intent",
+            "lastChanged": "2026-08-18",
+            "url": "https://github.com/tempoxyz/mpp-specs/blob/main/specs/intents/draft-payment-intent-charge-00.md",
+            "version": "draft 00"
+          },
+          {
+            "document": "BOLT 2",
+            "lastChanged": "2026-08-26",
+            "url": "https://github.com/lightning/bolts/blob/master/02-peer-protocol.md",
+            "version": "not stated"
+          },
+          {
+            "document": "BOLT 4",
+            "lastChanged": "2026-08-27",
+            "url": "https://github.com/lightning/bolts/blob/master/04-onion-routing.md",
+            "version": "not stated"
+          },
+          {
+            "document": "BOLT 7",
+            "lastChanged": "2026-05-12",
+            "url": "https://github.com/lightning/bolts/blob/master/07-routing-gossip.md",
+            "version": "not stated"
+          },
+          {
+            "document": "BOLT 11",
+            "lastChanged": "2026-03-09",
+            "url": "https://github.com/lightning/bolts/blob/master/11-payment-encoding.md",
+            "version": "not stated"
+          }
+        ]
+      },
+      "statusPage": {
+        "addresses": [
+          "https://spark.money/status"
+        ],
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "Machine Payments Protocol authors (tempoxyz/mpp-specs, mpp.dev); Lightning BOLT authors; Spark (hosted wallet)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.spark.money/llms.txt"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://spark.money/status"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://mpp.dev/"
+            }
+          ]
+        },
+        "statement": "The Spark documentation index (llms.txt) lists a status page address. mpp.dev links no status page.",
+        "value": "published"
+      },
+      "supportedAssets": "pending"
+    },
+    "issuer": "did:jwk:eyJrdHkiOiJFQyIsIngiOiIyVkd2eGFmSXhtOGpWYmJ3VXkwWXlMOVM4UHhqVF9HOWNpX3dHdVg3cmg4IiwieSI6IkFRX01aOEdHMnhyeE0yOHhtRjZJbkpRWjBNRktEbFpjVmtlSHNvYVM0ZTQiLCJjcnYiOiJQLTI1NiJ9",
+    "type": [
+      "VerifiableCredential",
+      "RailCapabilityCredential"
+    ],
+    "validFrom": "2026-07-17T00:00:00Z",
+    "credentialSchema": {
+      "id": "https://everydayai.link/schema/contract/1.0/capability",
+      "type": "JsonSchema"
+    }
+  }
+}

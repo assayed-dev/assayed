@@ -1,0 +1,21 @@
+{
+  "oracle": "agentic-paybench capability oracle",
+  "brand": "agentic-paybench",
+  "posture": "posture.json",
+  "surfaces": {
+    "tier2_capabilities": "capabilities/index.json",
+    "tier1_methodology": "methodology/",
+    "schema": {
+      "context": "schema/capability-1.0.context.jsonld",
+      "credential": "https://everydayai.link/schema/contract/1.0/capability"
+    },
+    "named_rail_results_table": "results/",
+    "adr": "adr/",
+    "roadmap": "roadmap.md",
+    "did": ".well-known/did.json"
+  },
+  "gated_off": {
+    "scored_query": "withheld: inert on live (G_AUTH/G_QF closed)"
+  },
+  "note": "Intent-free Tier-2 factual lookup, de-ranked Tier-1 methodology, and named-rail authorization-latency measurements, test-network settlement-finality measurements and test-network conformance-check counts published as a measurement and not a recommendation: rails are listed alphabetically, that ordering carries no performance meaning, and no scored, ranked or recommended output appears on this live surface."
+}

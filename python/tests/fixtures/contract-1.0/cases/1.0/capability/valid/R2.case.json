@@ -1,0 +1,550 @@
+{
+  "shape": "capability",
+  "rule": "The served R2 credential with railName removed, railKey added and credentialSchema added.",
+  "expect": {
+    "valid": true,
+    "leaves": []
+  },
+  "instance": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://oracle.agentic-paybench.dev/schema/capability.context.jsonld"
+    ],
+    "credentialSubject": {
+      "ambiguityBound": {
+        "boundField": "signatureExpirationLedger",
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            }
+          ]
+        },
+        "statement": "The agent sets the expiration ledger of the authorization entry it signs, and the facilitator must reject an entry whose expiration exceeds the bound derived from maxTimeoutSeconds. The bound is expressed in ledger sequence numbers.",
+        "value": "bounded-in-signed-artefact"
+      },
+      "bundle": {
+        "authorizationModel": "pending",
+        "disputeMechanism": "pending",
+        "refundSupport": {
+          "disposition": "confirmed-absence",
+          "provenance": {
+            "label": "documentation-derived",
+            "layer": "both",
+            "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+            "profile": "documentation_profile",
+            "retrievedAt": "2026-10-09",
+            "sources": [
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/OpenZeppelin/relayer-plugin-x402-facilitator/main/README.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://docs.openzeppelin.com/relayer/1.5.x/guides/stellar-channels-guide"
+              }
+            ]
+          },
+          "statement": "No refund, reversal, chargeback, dispute or cancellation path is defined in the x402 v2 specification, the Stellar exact scheme, the Stellar x402 pages or the OpenZeppelin facilitator documentation read. An unsettled authorization entry lapses at its expiration ledger, which is expiry rather than a restitution path.",
+          "value": []
+        },
+        "sanctionsScreening": "pending"
+      },
+      "custodyModel": "pending",
+      "declaredRateLimits": {
+        "disposition": "partial-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.5.x/guides/stellar-channels-guide"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/OpenZeppelin/relayer-plugin-x402-facilitator/main/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.4.x"
+            }
+          ]
+        },
+        "scope": "OpenZeppelin Channels service used by the hosted facilitator",
+        "statement": "The Channels guide declares a fair-use policy in which each API key has a fee consumption limit, and requests return FEE_LIMIT_EXCEEDED once it is reached. The Stellar x402 page says the hosted facilitator leverages Channels, and its API keys are generated at the Channels address; no document read states a request-per-second limit for /verify or /settle.",
+        "value": "a fee-consumption limit per API key is declared; no request-rate limit is declared for the facilitator endpoints"
+      },
+      "displayName": "x402 on Stellar",
+      "errorCatalogue": {
+        "address": "https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md",
+        "disposition": "positive",
+        "enumeration": "x402 error codes (errorReason, invalidReason), section 9; one Stellar scheme code; OpenZeppelin Channels error table",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.5.x/guides/stellar-channels-guide"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar"
+            }
+          ]
+        },
+        "statement": "The v2 specification lists standard error codes returned by facilitators or resource servers; the Stellar scheme adds one scheme-specific code for the fee ceiling. The Channels guide publishes a table of service error codes.",
+        "value": "published"
+      },
+      "feeBearer": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "fee_quotation",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://stellar.org/blog/foundation-news/x402-on-stellar"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.5.x/guides/stellar-channels-guide"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            }
+          ]
+        },
+        "statement": "The Stellar exact scheme has the facilitator rebuild the transaction with its own account as source, and that account pays the fee; the paying agent signs an authorization entry, not the transaction. The specification does not say whether the cost is recovered; the OpenZeppelin Channels documentation for the service used by the hosted Built on Stellar facilitator says fees are paid by the service and that the service is free to use.",
+        "value": "facilitator, as the transaction source account; recovery: not stated in the specification"
+      },
+      "fees": {
+        "headlineFee": "pending",
+        "model": "pending"
+      },
+      "finalityModelClass": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/learn/fundamentals/stellar-consensus-protocol.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/learn/fundamentals/transactions/transaction-lifecycle"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/learn/fundamentals/transactions/operations-and-transactions"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/learn/glossary"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/llms.txt"
+            }
+          ]
+        },
+        "statement": "The Stellar Consensus Protocol page describes federated voting in which a confirmed statement cannot be contradicted, and states that the protocol prioritizes safety over liveness; the transaction lifecycle page says consensus settles on a single transaction set per ledger. The pages read do not use the word finality.",
+        "value": "deterministic"
+      },
+      "id": "urn:agentic-paybench:rail:R2",
+      "notice": {
+        "documentationStatement": "This is a documentation profile, not a recommendation: every cell states what a specification or an operator's own documentation says, no number in this document was produced by executing a payment, no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+        "evenHandedStatement": "The same thirteen questions were put to all six rails, in the same fixed order, against each rail's own primary documentation: twelve on a single date (2026-10-09) and the thirteenth, offline verifiability, on a single later date (2026-10-10).",
+        "feeQuotation": {
+          "appliesTo": [
+            "fees",
+            "feeBearer"
+          ],
+          "evenHandedStatement": "Every rail's fee facts are quoted from that rail's own published fee documentation, retrieved on the same date by the same procedure.",
+          "kind": "fee_quotation",
+          "quotationStatement": "These fee facts are a quotation of published fee documentation, not a recommendation: no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+          "sourceStatement": "Each fee fact is quoted from the rail's own published fee documentation at the source URL given beside it, retrieved on 2026-10-09.",
+          "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md#fee-adjacent-cells-kind-fee_quotation"
+        },
+        "fixedOrderingStatement": "Rails are listed alphabetically by rail name. That ordering is fixed and carries no performance meaning.",
+        "kind": "documentation_profile",
+        "profile": "level1-documentation-profile",
+        "sourcesStatement": "Every documentation-derived cell cites the primary source it rests on, by URL, with the date it was retrieved.",
+        "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md"
+      },
+      "observerPrivacyExposure": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/apps/privacy.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md"
+            }
+          ]
+        },
+        "statement": "Stellar documents itself as a public blockchain on which every transaction is visible. The x402 exact scheme moves value with a token transfer(from, to, amount) call, so payer address, payee address and amount are transfer arguments in a public transaction; the facilitator appears as the transaction source account.",
+        "value": "payer identifier: public ledger address (the from argument of the token transfer); amount: visible (transfer argument on a public ledger); memo or metadata: none defined by the scheme on-chain (the resource URL travels to the facilitator, not on-chain); linkable on a public ledger: yes"
+      },
+      "offlineVerifiability": {
+        "disposition": "partial-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-10",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            },
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/extension-offer-and-receipt.md"
+            },
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+            }
+          ]
+        },
+        "statement": "The x402 Offer and Receipt extension defines an optional receipt signed by the resource server; the settle response of the x402 v2 specification is unsigned. Whether that receipt can be checked offline on a Stellar network is not settled by the documents read: one section of the extension limits EIP-712 receipts to EVM networks while another states that EIP-712 signing works on non-EVM networks, and a JWS receipt needs a DID URL resolved by a method the extension does not fix. The Stellar x402 page read does not mention the extension.",
+        "value": "receipt: defined by the same optional extension, signed by the resource server; checkable offline on a Stellar network: not settled by the documents read; operator documentation: does not mention the extension"
+      },
+      "outcomeKnowledge": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/apps/privacy.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://stellar.org/blog/developers/transaction-submission-timeouts-and-dynamic-fees-faq"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/extension-offer-and-receipt.md"
+            }
+          ]
+        },
+        "statement": "The agent initially learns the outcome through the facilitator and resource server (the SettlementResponse carrying a transaction hash); afterwards the outcome can be read from the public Stellar ledger by that hash. The optional offer-and-receipt extension adds a receipt signed by the resource server, which is still a party to the payment.",
+        "value": "mediated-then-trustless"
+      },
+      "railId": "R2",
+      "railKey": "x402-stellar",
+      "retryIdempotency": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/learn/fundamentals/contract-development/contract-interactions/stellar-transaction"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/learn/fundamentals/contract-development/authorization"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/payment_identifier.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md"
+            }
+          ]
+        },
+        "statement": "The authorization entry the agent signs carries a nonce unique per address until its expiration ledger, and the host verifies and consumes it, so the same entry cannot apply twice. Nothing read prevents the agent from signing another entry with a new nonce. The x402 payment-identifier extension, published in the canonical repository, offers an optional idempotency key that resource servers and facilitators may use.",
+        "value": "identical authorization entry: cannot apply twice (nonce consumed by the host); freshly signed entry: not prevented; deduplication: Soroban nonce (protocol), optional payment-identifier key (x402 extension)"
+      },
+      "sdkLanguages": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/mechanisms/stellar/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://registry.npmjs.org/@x402/stellar/latest"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/x402-foundation/x402/git/trees/main?recursive=1"
+            }
+          ]
+        },
+        "statement": "The x402 Foundation publishes a Stellar mechanism package for TypeScript covering client, server and facilitator roles. The canonical repository tree contains no Stellar mechanism for Python, Go or Java. The Stellar organisation publishes a TypeScript examples repository, and OpenZeppelin publishes the facilitator plugin in TypeScript.",
+        "value": [
+          {
+            "language": "TypeScript",
+            "package": "@x402/stellar (x402-foundation/x402, typescript/packages/mechanisms/stellar)",
+            "source": "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/mechanisms/stellar/README.md"
+          },
+          {
+            "language": "TypeScript",
+            "package": "stellar/x402-stellar (examples and a reference facilitator service, published by the Stellar organisation)",
+            "source": "https://raw.githubusercontent.com/stellar/x402-stellar/main/README.md"
+          },
+          {
+            "language": "TypeScript",
+            "package": "@openzeppelin/relayer-plugin-x402-facilitator (facilitator side, operator)",
+            "source": "https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide"
+          }
+        ]
+      },
+      "settlesIndependently": true,
+      "specificationPin": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_stellar.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/x402-foundation/x402/commits?path=specs/x402-specification-v2.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/x402-foundation/x402/commits?path=specs/schemes/exact/scheme_exact_stellar.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/stellar/stellar-docs/commits?path=docs/build/agentic-payments/x402/README.mdx&per_page=1"
+            }
+          ]
+        },
+        "statement": "The payment flow is defined by the x402 v2 core specification and the Stellar binding of the exact scheme in the canonical x402-foundation repository; the Stellar developer page describes the operator path.",
+        "value": [
+          {
+            "document": "x402 core specification",
+            "lastChanged": "2026-08-31",
+            "url": "https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md",
+            "version": "Protocol Version 2"
+          },
+          {
+            "document": "x402 exact scheme on Stellar",
+            "lastChanged": "2026-09-02",
+            "url": "https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_stellar.md",
+            "version": "x402 v2"
+          },
+          {
+            "document": "Stellar x402 developer page",
+            "lastChanged": "2026-09-28",
+            "url": "https://developers.stellar.org/docs/build/agentic-payments/x402",
+            "version": "not stated"
+          }
+        ]
+      },
+      "statusPage": {
+        "addresses": [
+          "https://status.stellar.org/"
+        ],
+        "disposition": "partial-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "x402 Foundation (specification); Stellar Development Foundation (documentation); OpenZeppelin (hosted facilitator)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://status.stellar.org/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.5.x/guides/stellar-channels-guide"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/OpenZeppelin/relayer-plugin-x402-facilitator/main/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://docs.openzeppelin.com/relayer/1.4.x"
+            }
+          ]
+        },
+        "statement": "The Stellar developer documentation links a status page for Stellar.org services. No status page is linked from the OpenZeppelin facilitator, Relayer or Channels documentation read.",
+        "value": "published"
+      },
+      "supportedAssets": "pending"
+    },
+    "issuer": "did:jwk:eyJrdHkiOiJFQyIsIngiOiIyVkd2eGFmSXhtOGpWYmJ3VXkwWXlMOVM4UHhqVF9HOWNpX3dHdVg3cmg4IiwieSI6IkFRX01aOEdHMnhyeE0yOHhtRjZJbkpRWjBNRktEbFpjVmtlSHNvYVM0ZTQiLCJjcnYiOiJQLTI1NiJ9",
+    "type": [
+      "VerifiableCredential",
+      "RailCapabilityCredential"
+    ],
+    "validFrom": "2026-07-17T00:00:00Z",
+    "credentialSchema": {
+      "id": "https://everydayai.link/schema/contract/1.0/capability",
+      "type": "JsonSchema"
+    }
+  }
+}

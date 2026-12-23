@@ -1,0 +1,662 @@
+{
+  "shape": "capability",
+  "rule": "The served R6 credential with railName removed, railKey added and credentialSchema added.",
+  "expect": {
+    "valid": true,
+    "leaves": []
+  },
+  "instance": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://oracle.agentic-paybench.dev/schema/capability.context.jsonld"
+    ],
+    "credentialSubject": {
+      "ambiguityBound": {
+        "disposition": "confirmed-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/sdk/schemas/ap2/payment_mandate.json"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/specification.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/checkout_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/agent_authorization.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/flows.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/security_and_privacy_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/glossary.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/overview.md"
+            }
+          ]
+        },
+        "statement": "The protocol requires a signed Payment Receipt to be returned once the Merchant Payment Processor accepts or rejects the Payment Mandate, but sets no time by which it must arrive. Mandates may carry an expiry, advised by the specification for open mandates and optional on the closed Payment Mandate; that limits how long the authorization is usable, not how long the agent waits to learn the result.",
+        "value": "not-defined-at-this-layer"
+      },
+      "bundle": {
+        "authorizationModel": "pending",
+        "disputeMechanism": "pending",
+        "refundSupport": {
+          "disposition": "partial-absence",
+          "provenance": {
+            "label": "documentation-derived",
+            "layer": "protocol",
+            "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+            "profile": "documentation_profile",
+            "retrievedAt": "2026-10-09",
+            "sources": [
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://ap2-protocol.org/ap2/specification/"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/checkout_mandate.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/agent_authorization.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/glossary.md"
+              }
+            ]
+          },
+          "statement": "The evidence half of a dispute path is specified: mandates and receipts can be brought together and verified as dispute evidence. The resolution half (who initiates, how value returns, who bears any fee) is declared outside the specification. No refund, reversal or cancellation path is defined.",
+          "value": [
+            {
+              "conditions": "AP2 supplies evidence (Checkout and Payment Mandates and Receipts, verified per the Dispute rules); resolution, retention and retrieval are outside the specification",
+              "feeBorneBy": "not stated",
+              "initiatedBy": "not stated at this layer (the FAQ gives a network adjudicator, for example a card network, as the party that uses the evidence)",
+              "kind": "dispute"
+            }
+          ]
+        },
+        "sanctionsScreening": "pending"
+      },
+      "custodyModel": "pending",
+      "declaredRateLimits": {
+        "disposition": "confirmed-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/specification.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/checkout_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/agent_authorization.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/flows.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/security_and_privacy_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/glossary.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/overview.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/sdk/python/ap2/sdk/README.md"
+            }
+          ]
+        },
+        "scope": "no hosted service documented",
+        "statement": "AP2 is a protocol with an SDK and samples, not a hosted API; no document read declares a rate or throughput limit.",
+        "value": "not declared in the documents read"
+      },
+      "displayName": "Google Cloud with AP2",
+      "errorCatalogue": {
+        "address": "https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/agent_authorization.md",
+        "disposition": "positive",
+        "enumeration": "Agent Authorization Framework error codes; receipt error field",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/agent_authorization.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/sdk/schemas/ap2/payment_receipt.json"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            }
+          ]
+        },
+        "statement": "The Agent Authorization Framework document defines four error codes for all action authorizations and marks two as terminal; receipts carry an error code when the status is Error.",
+        "value": "published"
+      },
+      "feeBearer": {
+        "disposition": "confirmed-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "fee_quotation",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/specification.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/checkout_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/agent_authorization.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/flows.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/security_and_privacy_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/glossary.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/overview.md"
+            }
+          ]
+        },
+        "statement": "AP2 is an authorization and evidence layer, not a settlement rail; the specification, mandate documents, considerations, FAQ and glossary contain no network-fee provision. Who pays a network fee depends on the payment instrument beneath AP2, which the protocol does not fix.",
+        "value": "not defined at this layer; recovery: not stated"
+      },
+      "fees": {
+        "headlineFee": "pending",
+        "model": "pending"
+      },
+      "finalityModelClass": {
+        "disposition": "confirmed-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/specification.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/checkout_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/agent_authorization.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/flows.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/security_and_privacy_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/glossary.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/overview.md"
+            }
+          ]
+        },
+        "statement": "AP2 is an authorization and evidence layer, not a settlement rail; AP2 describes itself as a security feature within a commerce protocol and defines mandates and receipts, not settlement. No finality class is defined.",
+        "value": "not-defined-at-this-layer"
+      },
+      "id": "urn:agentic-paybench:rail:R6",
+      "notice": {
+        "documentationStatement": "This is a documentation profile, not a recommendation: every cell states what a specification or an operator's own documentation says, no number in this document was produced by executing a payment, no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+        "evenHandedStatement": "The same thirteen questions were put to all six rails, in the same fixed order, against each rail's own primary documentation: twelve on a single date (2026-10-09) and the thirteenth, offline verifiability, on a single later date (2026-10-10).",
+        "feeQuotation": {
+          "appliesTo": [
+            "fees",
+            "feeBearer"
+          ],
+          "evenHandedStatement": "Every rail's fee facts are quoted from that rail's own published fee documentation, retrieved on the same date by the same procedure.",
+          "kind": "fee_quotation",
+          "quotationStatement": "These fee facts are a quotation of published fee documentation, not a recommendation: no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+          "sourceStatement": "Each fee fact is quoted from the rail's own published fee documentation at the source URL given beside it, retrieved on 2026-10-09.",
+          "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md#fee-adjacent-cells-kind-fee_quotation"
+        },
+        "fixedOrderingStatement": "Rails are listed alphabetically by rail name. That ordering is fixed and carries no performance meaning.",
+        "kind": "documentation_profile",
+        "profile": "level1-documentation-profile",
+        "sourcesStatement": "Every documentation-derived cell cites the primary source it rests on, by URL, with the date it was retrieved.",
+        "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md"
+      },
+      "observerPrivacyExposure": {
+        "disposition": "partial-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/security_and_privacy_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/sdk/schemas/ap2/payment_mandate.json"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/flows.md"
+            }
+          ]
+        },
+        "statement": "AP2 shares mandates with named roles and requires selective disclosure and data minimisation; it publishes nothing to a public ledger. What a party outside the payment can see is determined by the instrument beneath, which the documents do not address beyond noting that sharing with other parties is outside the scope of AP2.",
+        "value": "payer identifier: none published by the protocol (no public ledger at this layer); amount: carried in the Payment Mandate disclosed to the Credential Provider, Network and Merchant Payment Processor; memo or metadata: checkout contents, payee, payment instrument description, optional risk_data, selectively disclosed; linkable on a public ledger: not at this layer (depends on the instrument)"
+      },
+      "offlineVerifiability": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-10",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://ap2-protocol.org/"
+            },
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/sdk/python/ap2/sdk/README.md"
+            }
+          ]
+        },
+        "statement": "AP2 v0.2 defines signed mandates and a signed Payment Receipt bound to the closed Mandate by hash, and the reference SDK verifies the receipt's ES256 signature locally given the issuer's public key. How a verifier obtains and trusts that key is not stated in the documents read. The signer is the Merchant Payment Processor, a party to the payment.",
+        "value": "outcome: a Payment Receipt signed by the Merchant Payment Processor (an ES256 JWT bound to the closed Mandate by hash), checkable locally given the issuer's public key; authorization: signed mandates; how the verifier obtains and trusts the issuer's key: not stated in the documents read"
+      },
+      "outcomeKnowledge": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/sdk/schemas/ap2/payment_receipt.json"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/flows.md"
+            }
+          ]
+        },
+        "statement": "AP2 v0.2 defines a signed Payment Receipt with a Success or Error status, returned to the Shopping Agent by the Merchant Payment Processor, a party to the payment. The protocol defines no public arbiter; a trustless read, if any, would come from the instrument, which AP2 does not fix.",
+        "value": "mediated"
+      },
+      "railId": "R6",
+      "railKey": "ap2-mandate",
+      "retryIdempotency": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/security_and_privacy_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/implementation_considerations.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/sdk/schemas/ap2/payment_mandate.json"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/flows.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md"
+            }
+          ]
+        },
+        "statement": "AP2 v0.2 names double spend as a threat. Its mitigation places a MUST on the Shopping Agent not to sign or present overlapping closed mandates from one open mandate without a rejection receipt for the earlier one, and gives verifiers a MAY to reject overlapping mandates. Each closed Payment Mandate carries a transaction_id that is the hash of the checkout it pays for. Whether the instrument beneath can move value twice on an identical resubmit is not answered at this layer.",
+        "value": "double spend named as a threat; overlapping closed mandates barred without a rejection receipt (Shopping Agent MUST), verifiers MAY reject; resubmission at the instrument level not addressed at this layer"
+      },
+      "sdkLanguages": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/README.md"
+            }
+          ]
+        },
+        "statement": "The repository names a Python SDK as its primary artifact and says future language SDKs would sit beside it. Reference implementations are published as Python, Go and Android samples.",
+        "value": [
+          {
+            "language": "Python",
+            "package": "ap2 (code/sdk/python/ap2 in google-agentic-commerce/AP2; installed from the repository, PyPI release not yet published)",
+            "source": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/README.md"
+          },
+          {
+            "language": "Python",
+            "package": "reference samples (code/samples/python)",
+            "source": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/README.md"
+          },
+          {
+            "language": "Go",
+            "package": "reference servers and scenarios (code/samples/go)",
+            "source": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/README.md"
+          },
+          {
+            "language": "Kotlin (Android)",
+            "package": "Android shopping assistant sample (code/samples/android)",
+            "source": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/README.md"
+          }
+        ]
+      },
+      "settlesIndependently": false,
+      "specificationPin": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/google-agentic-commerce/AP2/releases?per_page=5"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/google-agentic-commerce/AP2/commits?path=docs/ap2/specification.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/ap2/payment_mandate.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/"
+            }
+          ]
+        },
+        "statement": "The site and the repository both carry the v0.2 specification; the repository release v0.2.0 and the last commit touching the specification file are dated 2026-04-28. The AP2 site and FAQ say the specification work continues in the FIDO Alliance, while the site also says the GitHub repository hosts the latest specification.",
+        "value": [
+          {
+            "document": "AP2 specification",
+            "lastChanged": "2026-04-28",
+            "url": "https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/specification.md",
+            "version": "v0.2 (release tag v0.2.0)"
+          }
+        ]
+      },
+      "statusPage": {
+        "disposition": "confirmed-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "AP2 protocol authors (ap2-protocol.org; google-agentic-commerce/AP2)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://ap2-protocol.org/ap2/specification/"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/code/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/google-agentic-commerce/AP2/main/docs/faq.md"
+            }
+          ]
+        },
+        "statement": "No status page is linked from ap2-protocol.org, the repository README or the documentation; AP2 documents no hosted service whose status could be published.",
+        "value": "none-found-in-documents-read"
+      },
+      "supportedAssets": "pending"
+    },
+    "issuer": "did:jwk:eyJrdHkiOiJFQyIsIngiOiIyVkd2eGFmSXhtOGpWYmJ3VXkwWXlMOVM4UHhqVF9HOWNpX3dHdVg3cmg4IiwieSI6IkFRX01aOEdHMnhyeE0yOHhtRjZJbkpRWjBNRktEbFpjVmtlSHNvYVM0ZTQiLCJjcnYiOiJQLTI1NiJ9",
+    "type": [
+      "VerifiableCredential",
+      "RailCapabilityCredential"
+    ],
+    "validFrom": "2026-07-17T00:00:00Z",
+    "credentialSchema": {
+      "id": "https://everydayai.link/schema/contract/1.0/capability",
+      "type": "JsonSchema"
+    }
+  }
+}

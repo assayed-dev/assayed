@@ -1,0 +1,514 @@
+{
+  "shape": "capability",
+  "rule": "The served R9 credential with railName removed, railKey added and credentialSchema added.",
+  "expect": {
+    "valid": true,
+    "leaves": []
+  },
+  "instance": {
+    "@context": [
+      "https://www.w3.org/ns/credentials/v2",
+      "https://oracle.agentic-paybench.dev/schema/capability.context.jsonld"
+    ],
+    "credentialSubject": {
+      "ambiguityBound": {
+        "boundField": "recentBlockhash (expiry height computed by the client)",
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/developers/cookbook/transactions/confirmation.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/developers/cookbook/transactions/retry.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            }
+          ]
+        },
+        "statement": "The signed transaction carries a recent blockhash and expires when that blockhash is no longer recent; Solana documentation says a dropped transaction can be discarded once the blockhash is older than lastValidBlockHeight, and that an expired transaction will never be processed. The x402 scheme can pass lastValidBlockHeight as an informational hint that is not part of the transaction, so the client computes the bound.",
+        "value": "bounded-in-signed-artefact"
+      },
+      "bundle": {
+        "authorizationModel": "pending",
+        "disputeMechanism": "pending",
+        "refundSupport": {
+          "disposition": "confirmed-absence",
+          "provenance": {
+            "label": "documentation-derived",
+            "layer": "both",
+            "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+            "profile": "documentation_profile",
+            "retrievedAt": "2026-10-09",
+            "sources": [
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://solana.com/docs/payments/agentic-payments/x402.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://solana.com/docs/tools/x402-facilitator.md"
+              },
+              {
+                "retrievedAt": "2026-10-09",
+                "url": "https://solana.com/llms-full.txt"
+              }
+            ]
+          },
+          "statement": "The x402 exact scheme states that it defines no refund and leaves any remedy to the resource server. The SVM scheme, the core specification and the Solana x402 and facilitator pages define no refund, reversal, chargeback, dispute or cancellation path for an exact payment.",
+          "value": []
+        },
+        "sanctionsScreening": "pending"
+      },
+      "custodyModel": "pending",
+      "declaredRateLimits": {
+        "disposition": "partial-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/references/clusters.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/tools/x402-facilitator.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/tools/kora/guides/x402.md"
+            }
+          ]
+        },
+        "scope": "Solana public RPC endpoints",
+        "statement": "Solana documentation declares rate limits for its public RPC endpoints, which a client may use to fetch a blockhash or read a signature status. No facilitator operator is named in the R9 corpus, and no facilitator rate limit is declared.",
+        "value": "declared for the public RPC endpoints; no facilitator is named in the documents read"
+      },
+      "displayName": "x402 on Solana",
+      "errorCatalogue": {
+        "address": "https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md",
+        "disposition": "positive",
+        "enumeration": "x402 error codes (errorReason, invalidReason), section 9; further codes named in the SVM scheme text",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/references/clusters.md"
+            }
+          ]
+        },
+        "statement": "The x402 specification publishes a list of standard error codes; the SVM scheme adds named codes in its text without a separate enumeration. Solana documentation lists HTTP error codes for its public RPC endpoints.",
+        "value": "published"
+      },
+      "feeBearer": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "fee_quotation",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/core/fees/fee-structure.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/tools/kora/guides/x402.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/tools/x402-facilitator.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/payments/agentic-payments/x402.md"
+            }
+          ]
+        },
+        "statement": "The exact-on-Solana scheme assigns the network fee to the fee-payer account, which may be the merchant or a third-party facilitator, and restricts that account to paying the fee. Solana documentation states the fee is deducted from the fee payer and is charged even if the transaction fails. No document read says the fee is recovered from either party.",
+        "value": "the account named as fee payer: the resource server or a third-party facilitator; recovery: not stated"
+      },
+      "fees": {
+        "headlineFee": "pending",
+        "model": "pending"
+      },
+      "finalityModelClass": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/rpc.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            }
+          ]
+        },
+        "statement": "The Solana RPC overview defines three named commitment levels (processed, confirmed, finalized) that state how finalized a block must be, with processed described as still able to be rolled back. The x402 specification does not define a finality class.",
+        "value": "staged"
+      },
+      "id": "urn:agentic-paybench:rail:R9",
+      "notice": {
+        "documentationStatement": "This is a documentation profile, not a recommendation: every cell states what a specification or an operator's own documentation says, no number in this document was produced by executing a payment, no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+        "evenHandedStatement": "The same thirteen questions were put to all six rails, in the same fixed order, against each rail's own primary documentation: twelve on a single date (2026-10-09) and the thirteenth, offline verifiability, on a single later date (2026-10-10).",
+        "feeQuotation": {
+          "appliesTo": [
+            "fees",
+            "feeBearer"
+          ],
+          "evenHandedStatement": "Every rail's fee facts are quoted from that rail's own published fee documentation, retrieved on the same date by the same procedure.",
+          "kind": "fee_quotation",
+          "quotationStatement": "These fee facts are a quotation of published fee documentation, not a recommendation: no rail is endorsed, no ordering implies a best buy, and no rail is being suggested for use.",
+          "sourceStatement": "Each fee fact is quoted from the rail's own published fee documentation at the source URL given beside it, retrieved on 2026-10-09.",
+          "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md#fee-adjacent-cells-kind-fee_quotation"
+        },
+        "fixedOrderingStatement": "Rails are listed alphabetically by rail name. That ordering is fixed and carries no performance meaning.",
+        "kind": "documentation_profile",
+        "profile": "level1-documentation-profile",
+        "sourcesStatement": "Every documentation-derived cell cites the primary source it rests on, by URL, with the date it was retrieved.",
+        "statementsUrl": "https://oracle.agentic-paybench.dev/tier2/statements.md"
+      },
+      "observerPrivacyExposure": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/payments/interacting-with-solana.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/payments/send-payments/payment-with-memo.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/finance/privacy.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            }
+          ]
+        },
+        "statement": "Solana documentation states that its public ledger makes every transaction, token account and mint auditable, that memos are recorded on chain and visible in logs, and that privacy is provided by application-level tools. The x402 exact scheme requires a TransferChecked transfer and a Memo instruction, and reports the payer as a public address.",
+        "value": "Payer identifier: public ledger address (the client signer and source token account; the fee-payer address is also public). Amount: visible; transactions are described as fully auditable and amount confidentiality is an opt-in Token-2022 extension the exact scheme does not name. Metadata: a Memo instruction carrying extra.memo or a random nonce, recorded in transaction logs. Linkable on the public ledger: yes."
+      },
+      "offlineVerifiability": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "x402 Foundation (specification)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-10",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-10",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/extension-offer-and-receipt.md"
+            }
+          ]
+        },
+        "statement": "The x402 Offer and Receipt extension, an optional addition to x402, lets the settlement response carry a receipt signed by the resource server on success, and states that its EIP-712 signing works on non-EVM networks including Solana. Three limits are stated in the extension: a valid signature does not establish that the key may sign for the service, and no mechanism for establishing that is mandated (some of the listed routes are network lookups); the receipt is the resource server's own statement and by default omits the transaction reference; and the extension is optional, with its wire shape not yet stable. Without the extension the agent holds a transaction signature, which is checked by querying a node.",
+        "value": "by an optional extension: a receipt signed by the resource server, EIP-712 with a constant chainId that the extension states covers Solana; limits: signer authority is a separate check with no mandated mechanism; the transaction reference is omitted by default; the extension is optional and not yet stable; without it, a transaction signature checked by a node query"
+      },
+      "outcomeKnowledge": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/rpc/http/getsignaturestatuses.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/tools/x402-facilitator.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/transports-v2/http.md"
+            }
+          ]
+        },
+        "statement": "The settlement response travels from the fee-paying party to the resource server and then to the client. The x402 SVM scheme notes the facilitator could report success to several callers for one transfer. Solana documentation describes getSignatureStatuses for reading a signature status from a node, and warns that a network error or malformed facilitator response is not proof of payment.",
+        "value": "mediated-then-trustless"
+      },
+      "railId": "R9",
+      "railKey": "x402-solana",
+      "retryIdempotency": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/developers/cookbook/transactions/confirmation.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/developers/cookbook/transactions/retry.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/tools/x402-facilitator.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/extensions/payment_identifier.md"
+            }
+          ]
+        },
+        "statement": "The x402 SVM scheme states that Solana deduplication makes a resubmitted transaction execute once, while the facilitator could still report success to each caller, and specifies a settlement cache as a mitigation. Solana documentation states that re-signing before the original blockhash expires can lead to both transactions being accepted.",
+        "value": "identical transaction: executes once (network deduplication); re-signed transaction before blockhash expiry: both can be accepted; deduplication: memo nonce and settlement cache (facilitator), optional payment-identifier key (x402 extension)"
+      },
+      "sdkLanguages": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "both",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/README.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/payments/agentic-payments/x402.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_svm.md"
+            }
+          ]
+        },
+        "statement": "The x402 Foundation README documents reference SDKs in TypeScript, Python and Go. The Solana x402 guide builds its client and server with the TypeScript @x402 packages including @x402/svm.",
+        "value": [
+          {
+            "language": "TypeScript",
+            "package": "@x402/svm with @x402/core, @x402/fetch, @x402/express (x402 Foundation reference SDK)",
+            "source": "https://raw.githubusercontent.com/x402-foundation/x402/main/README.md"
+          },
+          {
+            "language": "Python",
+            "package": "x402 (pip), x402 Foundation",
+            "source": "https://raw.githubusercontent.com/x402-foundation/x402/main/README.md"
+          },
+          {
+            "language": "Go",
+            "package": "github.com/x402-foundation/x402/go/v2",
+            "source": "https://raw.githubusercontent.com/x402-foundation/x402/main/README.md"
+          },
+          {
+            "language": "TypeScript",
+            "package": "@x402/svm, @x402/express, @x402/fetch as documented in the Solana x402 guide",
+            "source": "https://solana.com/docs/payments/agentic-payments/x402.md"
+          }
+        ]
+      },
+      "settlesIndependently": true,
+      "specificationPin": {
+        "disposition": "positive",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "protocol",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/specs/x402-specification-v2.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/x402-foundation/x402/commits?path=specs/x402-specification-v2.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/x402-foundation/x402/commits?path=specs/schemes/exact/scheme_exact.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/x402-foundation/x402/commits?path=specs/schemes/exact/scheme_exact_svm.md&per_page=1"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://api.github.com/repos/x402-foundation/x402/commits?path=specs/transports-v2/http.md&per_page=1"
+            }
+          ]
+        },
+        "statement": "The payment flow is defined by the x402 v2 core specification and the exact scheme documents for Solana. Dates are the last commits touching each file, read from the GitHub commits API.",
+        "value": [
+          {
+            "document": "x402 core specification",
+            "lastChanged": "2026-08-31",
+            "url": "https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md",
+            "version": "Protocol Version 2"
+          },
+          {
+            "document": "x402 exact scheme",
+            "lastChanged": "2026-09-24",
+            "url": "https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact.md",
+            "version": "not stated"
+          },
+          {
+            "document": "x402 exact scheme on SVM",
+            "lastChanged": "2026-08-25",
+            "url": "https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_svm.md",
+            "version": "not stated"
+          },
+          {
+            "document": "x402 HTTP transport",
+            "lastChanged": "2026-05-26",
+            "url": "https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/http.md",
+            "version": "v2 (directory)"
+          }
+        ]
+      },
+      "statusPage": {
+        "disposition": "confirmed-absence",
+        "provenance": {
+          "label": "documentation-derived",
+          "layer": "operator",
+          "operator": "x402 Foundation (specification); Solana Foundation (documentation)",
+          "profile": "documentation_profile",
+          "retrievedAt": "2026-10-09",
+          "sources": [
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/llms-full.txt"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/llms.txt"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/rpc.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/references/clusters.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/tools/production-readiness.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://solana.com/docs/tools/x402-facilitator.md"
+            },
+            {
+              "retrievedAt": "2026-10-09",
+              "url": "https://raw.githubusercontent.com/x402-foundation/x402/main/README.md"
+            }
+          ]
+        },
+        "statement": "No link to a service status page was found in the Solana documentation corpus or in the x402 documents read.",
+        "value": "none-found-in-documents-read"
+      },
+      "supportedAssets": "pending"
+    },
+    "issuer": "did:jwk:eyJrdHkiOiJFQyIsIngiOiIyVkd2eGFmSXhtOGpWYmJ3VXkwWXlMOVM4UHhqVF9HOWNpX3dHdVg3cmg4IiwieSI6IkFRX01aOEdHMnhyeE0yOHhtRjZJbkpRWjBNRktEbFpjVmtlSHNvYVM0ZTQiLCJjcnYiOiJQLTI1NiJ9",
+    "type": [
+      "VerifiableCredential",
+      "RailCapabilityCredential"
+    ],
+    "validFrom": "2026-07-17T00:00:00Z",
+    "credentialSchema": {
+      "id": "https://everydayai.link/schema/contract/1.0/capability",
+      "type": "JsonSchema"
+    }
+  }
+}
